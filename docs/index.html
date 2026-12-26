@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Rice Field Perception — G1 Research Proposal</title>
+  <meta name="description" content="From close-up to field: G1 research proposal comparing parameter-matched CNNs and Vision Transformers for rice disease perception on scouting robots (VGU Computer Vision &amp; Perceptive AI)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AI Rice Field Perception</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#motivation">Problem</a>
+        <a href="#gap">Gap &amp; RQs</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#plan">Plan</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#references">References</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/LocTrinhCS/ai-rice-field-perception" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span>VGU · Computer Vision &amp; Perceptive AI</span>
+          <span>·</span>
+          <span>Milestone G1 — Research Proposal</span>
+        </div>
+
+        <h1>From Close-Up to Field: Do Transformers or CNNs Hold Up Better When a Scouting Robot Looks at Rice?</h1>
+
+        <p class="hero-subtitle">
+          A proposed cross-domain study comparing parameter-matched CNNs and Vision Transformers under one shared training protocol when transferring from cropped rice-lesion photos to real field imagery.
+        </p>
+
+        <div class="authors-block">
+          <ol class="authors-list" aria-label="Team members">
+            <li class="author-chip"><span class="author-num">1</span>Trịnh Đức Lộc</li>
+            <li class="author-chip"><span class="author-num">2</span>Trần Đăng Tư</li>
+            <li class="author-chip"><span class="author-num">3</span>Nguyễn Tiến Khoa</li>
+            <li class="author-chip"><span class="author-num">4</span>Võ Tự Đức</li>
+          </ol>
+          <p class="affiliation-line">
+            Vietnamese-German University (VGU) &nbsp;·&nbsp; Lecturer: <strong>Thanh-Sach Le</strong> &nbsp;·&nbsp; 24 December 2026
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/LocTrinhCS/ai-rice-field-perception" target="_blank" rel="noopener">
+            GitHub Repository
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/LocTrinhCS/ai-rice-field-perception/blob/main/docs/index.md" target="_blank" rel="noopener">
+            Proposal Markdown
+          </a>
+        </div>
+
+        <div class="status-banner" role="note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Proposal Stage (G1):</strong> Awaiting lecturer approval. No experiment has been run yet; experimental results will be published on this page starting at Milestone G4 (17 February 2027).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem & Planned Pipeline -->
+    <section id="motivation">
+      <div class="container">
+        <div class="section-kicker">01 · Problem &amp; Scope</div>
+        <h2>Why Close-Up Classifiers Break Down in the Field</h2>
+        <p class="lead">
+          A field-scouting robot or drone photographs rice plants under cluttered backgrounds, changing daylight, and motion blur. Public training datasets, however, often contain tightly cropped and centered lesions.
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="card">
+            <h3>Observed Domain-Shift Gap in Literature</h3>
+            <p>
+              Mohanty et al. [1] reported <strong>99.35%</strong> accuracy on held-out images from the same collection, but only <strong>31.4%</strong> on images taken under different conditions. For a scouting robot, that drop means spraying healthy plants or missing infected ones.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Task &amp; Scope</h3>
+            <p>
+              Single-label classification of four rice leaf diseases. We study the <strong>perception module only</strong>—we do not build or drive a robot, but test classifiers under domain shift and conditions a field robot encounters.
+            </p>
+            <div class="tag-row">
+              <span class="tag tag-green">Bacterial leaf blight</span>
+              <span class="tag tag-green">Blast</span>
+              <span class="tag tag-green">Brown spot</span>
+              <span class="tag tag-green">Tungro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram-card" aria-label="Planned experimental pipeline">
+          <div class="diagram-caption">Planned Experimental Flow (Design to be finalized at Milestone G3)</div>
+          <svg viewBox="0 0 940 185" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+              </marker>
+            </defs>
+            <!-- Step 1 -->
+            <rect x="10" y="24" width="190" height="136" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+            <text x="105" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#166534">SOURCE DOMAIN</text>
+            <text x="105" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#141c17">Sethy Close-Ups [4]</text>
+            <text x="105" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#47554d">5,932 cropped patches</text>
+            <text x="105" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#166534">Near-duplicate check</text>
+            <text x="105" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#64746b">Grouped train/val/test</text>
+
+            <line x1="200" y1="92" x2="246" y2="92" stroke="#166534" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Step 2 -->
+            <rect x="252" y="16" width="216" height="152" rx="14" fill="#ffffff" stroke="#cbd5c7" stroke-width="1.5"/>
+            <text x="360" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e">SHARED PROTOCOL</text>
+            <text x="360" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#141c17">Matched Backbones</text>
+            <rect x="270" y="82" width="180" height="30" rx="8" fill="#f3f5f1"/>
+            <text x="360" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#141c17">ResNet-34 vs. DeiT-S (~22M)</text>
+            <rect x="270" y="118" width="180" height="30" rx="8" fill="#f3f5f1"/>
+            <text x="360" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#141c17">ConvNeXt-T vs. Swin-T (~28M)</text>
+
+            <line x1="468" y1="92" x2="514" y2="92" stroke="#166534" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Step 3 -->
+            <rect x="520" y="16" width="200" height="152" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+            <text x="620" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e">TARGET DOMAIN</text>
+            <text x="620" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#141c17">Paddy Doctor [5]</text>
+            <text x="620" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#47554d">16,225 field photos</text>
+            <rect x="538" y="106" width="164" height="46" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+            <text x="620" y="125" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#115e59">Planned Field Probes</text>
+            <text x="620" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#47554d">Blur · Low Light · Occlusion</text>
+
+            <line x1="720" y1="92" x2="764" y2="92" stroke="#166534" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Step 4 -->
+            <rect x="770" y="24" width="160" height="136" rx="14" fill="#141c17"/>
+            <text x="850" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#86efac">PLANNED METRICS</text>
+            <text x="850" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Macro-F1 &amp; Drop</text>
+            <text x="850" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#d1d5db">Per-class Recall</text>
+            <text x="850" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#d1d5db">Confusion Matrix</text>
+            <text x="850" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#d1d5db">Params &amp; Latency</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Gap & Draft RQs -->
+    <section id="gap">
+      <div class="container">
+        <div class="section-kicker">02 · Research Gap &amp; Draft Questions</div>
+        <h2>Why CNN vs. Transformer Transfer Remains Open</h2>
+        <p class="lead">
+          Two recent preprints reach opposite conclusions on whether Vision Transformers transfer better than CNNs—because model size or training procedure differed across families.
+        </p>
+
+        <div class="table-wrap" style="margin-bottom: 1.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Study</th>
+                <th style="width: 38%;">Published Finding</th>
+                <th style="width: 40%;">Why the Question Stays Open</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Benabbas et al., 2025</strong> [2]</td>
+                <td>Trained on PlantVillage potato images and tested on field images: ViT-B/16 reached 61.41% macro-F1 vs. 30.15% for ResNet-50.</td>
+                <td>Model size and architecture are mixed: ViT-B/16 has 86M parameters vs. 25.5M for ResNet-50, while Swin-T (28M) reached only 35.19%.</td>
+              </tr>
+              <tr>
+                <td><strong>Paul, 2026</strong> [3]</td>
+                <td>Across three Bangladeshi rice datasets, a DINOv2 ViT collapsed as much as CNNs under cross-dataset shift.</td>
+                <td>Training method differed: the ViT was a frozen feature extractor with a linear classifier, whereas the CNNs were fine-tuned.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="draft-note">Draft research questions and hypothesis below—to be refined and fixed at Milestone G3:</p>
+
+        <div class="grid-3">
+          <div class="card card-highlight">
+            <span class="tag tag-green" style="margin-bottom: 0.65rem;">Draft RQ1</span>
+            <h3>Matched Architecture Transfer</h3>
+            <p>
+              With matched parameter count and one shared training protocol, does a transformer lose less macro-F1 than a CNN when moving from cropped close-ups to whole-field photos of rice?
+            </p>
+          </div>
+          <div class="card card-highlight">
+            <span class="tag tag-teal" style="margin-bottom: 0.65rem;">Draft H1</span>
+            <h3>Consistent 3-Seed Criterion</h3>
+            <p>
+              The transformer's domain drop is smaller than the CNN's in each of three random seeds. If not, H1 is not supported—and a negative answer is equally useful, agreeing with [3] under a fairer comparison.
+            </p>
+          </div>
+          <div class="card card-highlight">
+            <span class="tag tag-green" style="margin-bottom: 0.65rem;">Draft RQ2</span>
+            <h3>Augmentation vs. Backbone</h3>
+            <p>
+              Does stronger data augmentation reduce the cross-domain drop more than changing the architecture family does?
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datasets -->
+    <section id="datasets">
+      <div class="container">
+        <div class="section-kicker">03 · Datasets &amp; Known Risks</div>
+        <h2>Source Close-Ups and Field Target</h2>
+
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom: 0.65rem;">Source Domain · Close-Ups</span>
+            <h3>Rice Leaf Disease Image Samples (Sethy et al., 2020) [4]</h3>
+            <p>
+              5,932 images across 4 classes from Odisha, India—300×300 patches of the diseased region cut from larger photos.
+            </p>
+            <p>
+              <a href="https://data.mendeley.com/datasets/fwcj7stb8r" target="_blank" rel="noopener">Mendeley Data →</a>
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag tag-teal" style="margin-bottom: 0.65rem;">Target Domain &amp; Reproduction Benchmark</span>
+            <h3>Paddy Doctor (Petchiammal et al., 2023) [5]</h3>
+            <p>
+              16,225 smartphone images from real paddy fields in Tamil Nadu, India (diseases plus healthy leaves). All four source classes exist directly in Paddy Doctor.
+            </p>
+            <p>
+              <a href="https://ieee-dataport.org/node/10108" target="_blank" rel="noopener">IEEE DataPort →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Known Risk: Near-Duplicate Patches</h3>
+            <p>
+              Patches cut from the same original photo may be near-duplicates. We plan to group visually similar images before creating train, validation, and test splits to avoid leakage.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Known Risk: Combined Shift Factors</h3>
+            <p>
+              The two datasets differ in crop, camera, location, and season at the same time. We can therefore measure the total cross-domain drop, without isolating a single environmental cause.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experimental Plan -->
+    <section id="plan">
+      <div class="container">
+        <div class="section-kicker">04 · Planned Experiments</div>
+        <h2>Proposed Three-Step Protocol</h2>
+
+        <div class="grid-3" style="margin-bottom: 1.35rem;">
+          <div class="card">
+            <span class="tag" style="margin-bottom: 0.6rem;">Step 1 · Reproduce</span>
+            <h3>Paddy Doctor Baseline</h3>
+            <p>
+              Fine-tune an ImageNet-pretrained ResNet-34 on Paddy Doctor and compare with the published <strong>97.50% F1</strong> [5], reporting both weighted-F1 and macro-F1.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag" style="margin-bottom: 0.6rem;">Step 2 · Compare</span>
+            <h3>Matched CNN vs. ViT Pairs</h3>
+            <p>
+              Train on close-ups and test on both domains using matched pairs:
+            </p>
+            <div class="tag-row">
+              <span class="tag tag-green">ResNet-34 vs. DeiT-S (~22M, required)</span>
+              <span class="tag">ConvNeXt-T vs. Swin-T (~28M, if compute allows)</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="tag" style="margin-bottom: 0.6rem;">Step 3 · Probe</span>
+            <h3>Augmentation &amp; Field Conditions</h3>
+            <p>
+              Repeat with stronger augmentation (RQ2), and evaluate under simulated <strong>motion blur</strong>, <strong>low light</strong>, and <strong>partial occlusion</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="results-placeholder">
+          <div>
+            <strong>Planned Evaluation Measures:</strong> Macro-F1 (main), weighted-F1, per-class recall, confusion matrix, domain drop, parameter count, and inference time (three random seeds, mean ± std).
+          </div>
+          <div class="results-badge">Results TBD · First results at G4 (17 Feb 2027)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule & Course Separation -->
+    <section id="schedule">
+      <div class="container">
+        <div class="section-kicker">05 · Schedule &amp; Course Scope</div>
+        <h2>Project Milestones (G1 – G6)</h2>
+
+        <div class="timeline" style="margin-bottom: 1.4rem;">
+          <div class="milestone current">
+            <div class="milestone-head">
+              <span class="milestone-id">G1 · Proposal</span>
+              <span class="milestone-date">24 Dec 2026</span>
+            </div>
+            <p>Group registration and research proposal (this page).</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-head">
+              <span class="milestone-id">G2 · Literature</span>
+              <span class="milestone-date">14 Jan 2027</span>
+            </div>
+            <p>Review of 8 to 12 papers, with close reading of at least three.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-head">
+              <span class="milestone-id">G3 · Final Design</span>
+              <span class="milestone-date">21 Jan 2027</span>
+            </div>
+            <p>Final research questions and locked experimental design.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-head">
+              <span class="milestone-id">G4 · First Results</span>
+              <span class="milestone-date">17 Feb 2027</span>
+            </div>
+            <p>Reproduction run and first cross-domain comparison results.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-head">
+              <span class="milestone-id">G5 · Full Package</span>
+              <span class="milestone-date">2 Mar 2027</span>
+            </div>
+            <p>Full report, PDF, reproducible code, and demonstration video.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-head">
+              <span class="milestone-id">G6 · Defense</span>
+              <span class="milestone-date">3–4 Mar 2027</span>
+            </div>
+            <p>Final class presentation and project defense.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Relation to the Deep Learning Course Project</h3>
+          <p>
+            A separate rice leaf project in the Deep Learning course builds a multi-task U-Net from scratch for lesion segmentation and severity estimation. This project compares published pretrained classifiers under domain shift. The research question, models, experiments, and report are separate; both lecturers will be asked to confirm that sharing the application area and a source dataset is acceptable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- References & AI Disclosure -->
+    <section id="references">
+      <div class="container">
+        <div class="section-kicker">06 · References &amp; Disclosure</div>
+        <h2>Relevant Papers</h2>
+
+        <ol class="ref-list" style="margin-bottom: 1.65rem;">
+          <li class="ref-item">
+            <span class="ref-num">[1]</span>
+            <div>
+              S. P. Mohanty, D. Hughes, M. Salathé. <em>Using Deep Learning for Image-Based Plant Disease Detection.</em> 2016.
+              <span class="ref-links">
+                <a class="ref-pill" href="https://arxiv.org/abs/1604.03169" target="_blank" rel="noopener">arXiv:1604.03169</a>
+              </span>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">[2]</span>
+            <div>
+              W. Benabbas, M. Brahimi, S. Akhrouf, B. Fortas. <em>Rethinking Plant Disease Diagnosis: Bridging the Academic-Practical Gap with Vision Transformers and Zero-Shot Learning.</em> Preprint, 2025.
+              <span class="ref-links">
+                <a class="ref-pill" href="https://arxiv.org/abs/2511.18989" target="_blank" rel="noopener">arXiv:2511.18989</a>
+              </span>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">[3]</span>
+            <div>
+              A. Paul. <em>Cross-Dataset Generalization of Bangladeshi Rice Leaf Disease Classifiers: Benchmark, Diagnosis, and Mitigation.</em> Preprint, 2026.
+              <span class="ref-links">
+                <a class="ref-pill" href="https://arxiv.org/abs/2609.31709" target="_blank" rel="noopener">arXiv:2609.31709</a>
+              </span>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">[4]</span>
+            <div>
+              P. K. Sethy, N. K. Barpanda, A. K. Rath, S. K. Behera. <em>Deep feature based rice leaf disease identification using support vector machine.</em> Computers and Electronics in Agriculture 175, 105527, 2020.
+              <span class="ref-links">
+                <a class="ref-pill" href="https://doi.org/10.1016/j.compag.2020.105527" target="_blank" rel="noopener">DOI</a>
+                <a class="ref-pill" href="https://data.mendeley.com/datasets/fwcj7stb8r" target="_blank" rel="noopener">Dataset</a>
+              </span>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">[5]</span>
+            <div>
+              Petchiammal A, Briskline Kiruba S, D. Murugan, Pandarasamy A. <em>Paddy Doctor: A Visual Image Dataset for Automated Paddy Disease Classification and Benchmarking.</em> CODS-COMAD 2023, 203–207.
+              <span class="ref-links">
+                <a class="ref-pill" href="https://arxiv.org/abs/2205.11108" target="_blank" rel="noopener">arXiv:2205.11108</a>
+                <a class="ref-pill" href="https://ieee-dataport.org/node/10108" target="_blank" rel="noopener">IEEE DataPort</a>
+              </span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="disclosure-box">
+          <strong>AI Disclosure Statement:</strong> AI assistants (Claude / Gemini) were used to search for literature, check bibliographic details against arXiv and Crossref, help refine the proposal text, and design this webpage. The team is responsible for reviewing all content and will update this statement at every milestone. No experimental results are reported here.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>AI Rice Field Perception · Computer Vision &amp; Perceptive AI, Vietnamese-German University</span>
+      <span>
+        <a href="https://github.com/LocTrinhCS/ai-rice-field-perception" target="_blank" rel="noopener">GitHub Repository</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/LocTrinhCS/ai-rice-field-perception/blob/main/docs/index.md" target="_blank" rel="noopener">Proposal Markdown</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

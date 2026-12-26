@@ -1,0 +1,30 @@
+experiment_name: domain_shift_convnext_t
+description: "Step 2 (Pair 2 - Modern CNN, ~28.6M params): Matched protocol against Swin-T"
+seeds: [42, 43, 44]
+
+data:
+  train_manifest: data/splits/sethy/train.csv
+  val_manifest: data/splits/sethy/val.csv
+  test_manifest: data/splits/sethy/test.csv
+  target_manifest: data/splits/paddy_doctor_4class/test.csv
+  image_size: 224
+  augmentation: standard
+  batch_size: 32
+  num_workers: 4
+
+model:
+  name: convnext_tiny
+  pretrained: true
+  num_classes: 4
+  drop_rate: 0.0
+
+training:
+  epochs: 20
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  scheduler: cosine
+  grad_clip_norm: 1.0
+  amp: true
+
+output_dir: runs/domain_shift_convnext_t

@@ -1,0 +1,29 @@
+experiment_name: reproduce_paddy_doctor_resnet34
+description: "Step 1: Reproduce Paddy Doctor ResNet-34 benchmark (Petchiammal et al., 2023)"
+seeds: [42, 43, 44]
+
+data:
+  train_manifest: data/splits/paddy_doctor_full/train.csv
+  val_manifest: data/splits/paddy_doctor_full/val.csv
+  test_manifest: data/splits/paddy_doctor_full/test.csv
+  image_size: 224
+  augmentation: standard
+  batch_size: 32
+  num_workers: 4
+
+model:
+  name: resnet34
+  pretrained: true
+  num_classes: 10
+  drop_rate: 0.0
+
+training:
+  epochs: 20
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  grad_clip_norm: 1.0
+  amp: true
+
+output_dir: runs/reproduce_paddy_doctor_resnet34

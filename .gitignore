@@ -1,0 +1,33 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Datasets, runs, and model weights (never commit)
+/data/
+/runs/
+/outputs/
+/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.ckpt

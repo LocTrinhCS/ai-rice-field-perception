@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/LocTrinhCS/ai-rice-field-perception/actions/workflows/ci.yml/badge.svg)](https://github.com/LocTrinhCS/ai-rice-field-perception/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-Live-166534)](https://loctrinhcs.github.io/ai-rice-field-perception/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Research project for **Computer Vision & Perceptive AI** at the **Vietnamese-German University (VGU)** (December 2026 – March 2027, Lecturer: Thanh-Sach Le).
 
